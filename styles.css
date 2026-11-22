@@ -1,0 +1,381 @@
+:root {
+  --parchment: #1a120b;
+  --parchment-mid: #2c1f10;
+  --parchment-light: #3d2b14;
+  --gold: #c8a84b;
+  --gold-bright: #f0d060;
+  --gold-dim: #8a6e2a;
+  --text: #e8d5a3;
+  --text-dim: #a0885a;
+  --border: #6b4f1f;
+  --border-bright: #9a7030;
+  --shadow: rgba(0,0,0,0.7);
+}
+
+/* Class colors */
+.class-warrior    { --class-color: #c79c6e; }
+.class-paladin    { --class-color: #f58cba; }
+.class-hunter     { --class-color: #abd473; }
+.class-rogue      { --class-color: #fff569; }
+.class-priest     { --class-color: #ffffff; }
+.class-shaman     { --class-color: #0070de; }
+.class-mage       { --class-color: #69ccf0; }
+.class-warlock    { --class-color: #9482c9; }
+.class-monk       { --class-color: #00ff96; }
+.class-druid      { --class-color: #ff7d0a; }
+.class-demonhunter{ --class-color: #a330c9; }
+.class-deathknight{ --class-color: #c41e3a; }
+.class-evoker     { --class-color: #33937f; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0d0906;
+  background-image:
+    radial-gradient(ellipse at 20% 20%, #1a0f06 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, #0d1a06 0%, transparent 60%);
+  min-height: 100vh;
+  font-family: 'IM Fell English', serif;
+  color: var(--text);
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ── Header ── */
+.board-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid var(--border);
+  position: relative;
+}
+.board-header::after {
+  content: '';
+  display: block;
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0.5rem auto 0;
+}
+.board-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 2.4rem;
+  color: var(--gold-bright);
+  text-shadow: 0 0 30px rgba(200,168,75,0.4), 2px 2px 4px var(--shadow);
+  letter-spacing: 0.08em;
+}
+.board-subtitle {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-top: 0.4rem;
+}
+
+/* ── Board grid ── */
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ── Character Card ── */
+.card {
+  background: var(--parchment);
+  border: 2px solid var(--border);
+  border-radius: 2px;
+  box-shadow: 0 8px 32px var(--shadow), inset 0 1px 0 rgba(200,168,75,0.1);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px var(--shadow), inset 0 1px 0 rgba(200,168,75,0.15);
+}
+
+/* corner ornaments */
+.card::before, .card::after {
+  content: '◈';
+  position: absolute;
+  font-size: 0.7rem;
+  color: var(--gold-dim);
+  line-height: 1;
+}
+.card::before { top: 6px; left: 8px; }
+.card::after  { top: 6px; right: 8px; }
+
+/* class color bar at top */
+.card-class-bar {
+  height: 3px;
+  background: var(--class-color, var(--gold));
+  box-shadow: 0 0 8px var(--class-color, var(--gold));
+}
+
+/* ── Card Header ── */
+.card-header {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 1rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--parchment-mid) 0%, transparent 100%);
+  align-items: flex-start;
+}
+.card-portrait {
+  width: 72px;
+  height: 72px;
+  border: 2px solid var(--border-bright);
+  border-radius: 2px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--parchment-light);
+}
+.card-portrait-placeholder {
+  width: 72px;
+  height: 72px;
+  border: 2px solid var(--border-bright);
+  border-radius: 2px;
+  flex-shrink: 0;
+  background: var(--parchment-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+.card-identity { flex: 1; min-width: 0; }
+.card-name {
+  font-family: 'Cinzel', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  text-shadow: 1px 1px 3px var(--shadow);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.card-title {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  font-style: italic;
+  margin-top: 0.1rem;
+}
+.card-class-spec {
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  color: var(--class-color, var(--gold));
+  margin-top: 0.35rem;
+  font-weight: 600;
+}
+.card-realm {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  margin-top: 0.15rem;
+}
+.card-ilvl {
+  font-family: 'Cinzel', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  text-shadow: 0 0 12px rgba(200,168,75,0.5);
+  line-height: 1;
+  text-align: right;
+  flex-shrink: 0;
+}
+.card-ilvl-label {
+  font-size: 0.6rem;
+  color: var(--text-dim);
+  text-align: right;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: 'Cinzel', serif;
+}
+
+/* ── Stats Row ── */
+.card-stats {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+}
+.stat-cell {
+  flex: 1;
+  padding: 0.6rem 0.5rem;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+.stat-cell:last-child { border-right: none; }
+.stat-value {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.stat-label {
+  font-size: 0.6rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 0.1rem;
+}
+
+/* ── Raider.IO Score ── */
+.rio-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(0,0,0,0.2);
+}
+.rio-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+.rio-score {
+  font-family: 'Cinzel', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.rio-bar-wrap {
+  flex: 1;
+  height: 4px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.rio-bar {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.6s ease;
+}
+
+/* ── Gear Grid ── */
+.card-gear {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.gear-heading {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+  margin-bottom: 0.5rem;
+}
+.gear-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.3rem;
+}
+.gear-slot {
+  background: var(--parchment-light);
+  border: 1px solid var(--border);
+  border-radius: 1px;
+  padding: 0.25rem 0.3rem;
+  min-height: 36px;
+  position: relative;
+}
+.gear-slot-name {
+  font-size: 0.55rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+}
+.gear-slot-item {
+  font-size: 0.65rem;
+  line-height: 1.3;
+  margin-top: 0.1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* quality colors */
+.q-poor     { color: #9d9d9d; }
+.q-common   { color: #ffffff; }
+.q-uncommon { color: #1eff00; }
+.q-rare     { color: #0070ff; }
+.q-epic     { color: #a335ee; }
+.q-legendary{ color: #ff8000; }
+.q-artifact { color: #e6cc80; }
+
+/* ── Raid Progress ── */
+.card-raids {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.raid-heading {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+  margin-bottom: 0.5rem;
+}
+.raid-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+.raid-name {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  flex: 1;
+  font-style: italic;
+}
+.raid-prog {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+.boss-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--parchment-light);
+}
+.boss-dot.normal   { background: #33a133; border-color: #33a133; }
+.boss-dot.heroic   { background: #2277ff; border-color: #2277ff; }
+.boss-dot.mythic   { background: #d4af37; border-color: #d4af37; box-shadow: 0 0 4px #d4af37; }
+
+/* ── Achievement Points ── */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  font-style: italic;
+}
+.card-footer .ach-pts {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  color: var(--gold-dim);
+}
+
+/* ── Footer ── */
+.board-footer {
+  text-align: center;
+  margin-top: 3rem;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  font-style: italic;
+  letter-spacing: 0.1em;
+}
+
+/* ── Loading / Error states ── */
+.board-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--text-dim);
+  font-style: italic;
+  font-size: 1rem;
+}

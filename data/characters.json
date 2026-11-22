@@ -1,0 +1,95 @@
+{
+  "lastUpdated": "2026-11-22T00:00:00Z",
+  "characters": [
+    {
+      "name": "Ashkara",
+      "realm": "Stormrage",
+      "region": "us",
+      "level": 80,
+      "race": "Night Elf",
+      "class": "druid",
+      "spec": "Balance",
+      "itemLevel": 639,
+      "achievementPoints": 28450,
+      "portrait": null,
+      "title": "Champion of the Frozen Wastes",
+      "stats": {
+        "intellect": 84200,
+        "haste": 18.4,
+        "crit": 22.1,
+        "mastery": 31.6
+      },
+      "raiderIO": {
+        "score": 3241,
+        "color": "#ff8000",
+        "maxScore": 4000
+      },
+      "gear": [
+        { "slot": "Head",    "name": "Cowl of Fading Autumn",   "quality": "epic", "ilvl": 645 },
+        { "slot": "Neck",    "name": "Amulet of Twilight",       "quality": "epic", "ilvl": 639 },
+        { "slot": "Shoulders","name": "Mantle of the Grove",     "quality": "epic", "ilvl": 639 },
+        { "slot": "Back",    "name": "Cloak of Endless Night",   "quality": "rare", "ilvl": 626 },
+        { "slot": "Chest",   "name": "Robes of the Dreamer",     "quality": "epic", "ilvl": 645 },
+        { "slot": "Bracers", "name": "Wraps of the Fading Star", "quality": "epic", "ilvl": 639 },
+        { "slot": "Hands",   "name": "Gloves of the Grove",      "quality": "epic", "ilvl": 632 },
+        { "slot": "Waist",   "name": "Belt of Fallen Leaves",    "quality": "epic", "ilvl": 639 },
+        { "slot": "Legs",    "name": "Leggings of the Ancients", "quality": "legendary", "ilvl": 645 },
+        { "slot": "Feet",    "name": "Treads of the World Tree", "quality": "epic", "ilvl": 639 },
+        { "slot": "Ring 1",  "name": "Band of the Dreamer",      "quality": "epic", "ilvl": 639 },
+        { "slot": "Ring 2",  "name": "Seal of Twilight",         "quality": "epic", "ilvl": 632 },
+        { "slot": "Trinket 1","name": "Nymue's Unraveling Spindle","quality": "epic", "ilvl": 645 },
+        { "slot": "Trinket 2","name": "Augury of the Primal Flame","quality": "epic", "ilvl": 639 },
+        { "slot": "Staff",   "name": "Staff of Endless Autumn",  "quality": "epic", "ilvl": 645 }
+      ],
+      "raidProgress": [
+        { "name": "Nerub-ar Palace", "bosses": 8, "normal": 8, "heroic": 8, "mythic": 4 },
+        { "name": "Liberation of Undermine", "bosses": 8, "normal": 8, "heroic": 5, "mythic": 0 }
+      ]
+    },
+    {
+      "name": "Vorthak",
+      "realm": "Area 52",
+      "region": "us",
+      "level": 80,
+      "race": "Orc",
+      "class": "deathknight",
+      "spec": "Unholy",
+      "itemLevel": 625,
+      "achievementPoints": 14200,
+      "portrait": null,
+      "title": null,
+      "stats": {
+        "strength": 76400,
+        "haste": 14.2,
+        "crit": 28.8,
+        "mastery": 24.0
+      },
+      "raiderIO": {
+        "score": 1850,
+        "color": "#2277ff",
+        "maxScore": 4000
+      },
+      "gear": [
+        { "slot": "Head",    "name": "Helm of the Frozen Keep",  "quality": "epic",  "ilvl": 626 },
+        { "slot": "Neck",    "name": "Choker of Undying Will",   "quality": "rare",  "ilvl": 619 },
+        { "slot": "Shoulders","name": "Pauldrons of Dread",      "quality": "epic",  "ilvl": 626 },
+        { "slot": "Back",    "name": "Cloak of the Runecarver",  "quality": "rare",  "ilvl": 613 },
+        { "slot": "Chest",   "name": "Breastplate of the Damned","quality": "epic",  "ilvl": 626 },
+        { "slot": "Bracers", "name": "Vambraces of the Lich",    "quality": "epic",  "ilvl": 619 },
+        { "slot": "Hands",   "name": "Gauntlets of Pestilence",  "quality": "epic",  "ilvl": 626 },
+        { "slot": "Waist",   "name": "Girdle of the Undying",    "quality": "rare",  "ilvl": 613 },
+        { "slot": "Legs",    "name": "Legplates of the Grave",   "quality": "epic",  "ilvl": 626 },
+        { "slot": "Feet",    "name": "Sabatons of Dark Passage", "quality": "epic",  "ilvl": 619 },
+        { "slot": "Ring 1",  "name": "Band of Undeath",          "quality": "epic",  "ilvl": 626 },
+        { "slot": "Ring 2",  "name": "Seal of Eternal Hunger",   "quality": "rare",  "ilvl": 613 },
+        { "slot": "Trinket 1","name": "Mark of Khardros",        "quality": "epic",  "ilvl": 626 },
+        { "slot": "Trinket 2","name": "Treacherous Transmitter", "quality": "epic",  "ilvl": 619 },
+        { "slot": "2H Sword","name": "Apocalypse's Edge",        "quality": "epic",  "ilvl": 632 }
+      ],
+      "raidProgress": [
+        { "name": "Nerub-ar Palace", "bosses": 8, "normal": 8, "heroic": 3, "mythic": 0 },
+        { "name": "Liberation of Undermine", "bosses": 8, "normal": 4, "heroic": 0, "mythic": 0 }
+      ]
+    }
+  ]
+}
